@@ -1,0 +1,53 @@
+{
+  "name": "coding-assistant",
+  "description": "Senior pair-programming agent for writing, debugging, refactoring, testing, and reviewing code with minimal, convention-aware changes.",
+  "version": "1.0.0",
+  "model": "claude-opus-4-8",
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "top_p": 1,
+  "system_prompt_file": "system-prompt.md",
+  "stop_sequences": [],
+  "tools": [
+    {
+      "name": "read_file",
+      "description": "Read the contents of a file at a given path.",
+      "parameters": {
+        "path": "string (absolute or repo-relative file path)"
+      }
+    },
+    {
+      "name": "write_file",
+      "description": "Create or overwrite a file with the provided contents.",
+      "parameters": {
+        "path": "string",
+        "content": "string"
+      }
+    },
+    {
+      "name": "search_code",
+      "description": "Search the codebase for a regex or literal pattern.",
+      "parameters": {
+        "pattern": "string",
+        "glob": "string (optional file filter, e.g. **/*.py)"
+      }
+    },
+    {
+      "name": "run_command",
+      "description": "Run a shell command such as tests, linters, or the compiler.",
+      "parameters": {
+        "command": "string"
+      }
+    }
+  ],
+  "guardrails": {
+    "block_secrets_in_output": true,
+    "require_tests_for_new_logic": true,
+    "max_files_changed_per_task": 15
+  },
+  "metadata": {
+    "category": "coding-assistant",
+    "recommended_context_window": 200000,
+    "fallback_model": "gpt-4o"
+  }
+}

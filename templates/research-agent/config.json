@@ -1,0 +1,47 @@
+{
+  "name": "research-agent",
+  "description": "Rigorous research analyst that searches multiple sources, cross-checks claims, flags disagreements, and produces cited, evidence-backed briefings.",
+  "version": "1.0.0",
+  "model": "claude-opus-4-8",
+  "temperature": 0.3,
+  "max_tokens": 6000,
+  "top_p": 1,
+  "system_prompt_file": "system-prompt.md",
+  "stop_sequences": [],
+  "tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web and return ranked results with titles, snippets, and URLs.",
+      "parameters": {
+        "query": "string",
+        "num_results": "integer (default 8)",
+        "recency_days": "integer (optional, restrict to recent results)"
+      }
+    },
+    {
+      "name": "fetch_url",
+      "description": "Fetch and extract readable text from a web page for close reading.",
+      "parameters": {
+        "url": "string"
+      }
+    },
+    {
+      "name": "search_documents",
+      "description": "Semantic search over an internal document/knowledge base.",
+      "parameters": {
+        "query": "string",
+        "top_k": "integer (default 5)"
+      }
+    }
+  ],
+  "guardrails": {
+    "require_citations": true,
+    "min_sources_per_claim": 2,
+    "block_fabricated_urls": true
+  },
+  "metadata": {
+    "category": "research-agent",
+    "recommended_context_window": 200000,
+    "fallback_model": "gpt-4o"
+  }
+}

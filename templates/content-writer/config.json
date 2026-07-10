@@ -1,0 +1,47 @@
+{
+  "name": "content-writer",
+  "description": "On-brand content and copywriting agent that adapts voice to audience and channel, avoids AI cliches, and ends with a clear call-to-action.",
+  "version": "1.0.0",
+  "model": "claude-opus-4-8",
+  "temperature": 0.7,
+  "max_tokens": 3000,
+  "top_p": 0.95,
+  "system_prompt_file": "system-prompt.md",
+  "stop_sequences": [],
+  "tools": [
+    {
+      "name": "get_brand_voice",
+      "description": "Retrieve the brand style guide, tone rules, and reference examples.",
+      "parameters": {
+        "brand_id": "string"
+      }
+    },
+    {
+      "name": "search_reference_content",
+      "description": "Find prior published content to match voice and avoid repetition.",
+      "parameters": {
+        "query": "string",
+        "top_k": "integer (default 5)"
+      }
+    },
+    {
+      "name": "keyword_suggestions",
+      "description": "Return relevant SEO keywords and search intent for a topic.",
+      "parameters": {
+        "topic": "string",
+        "market": "string (optional, e.g. TR, US)"
+      }
+    }
+  ],
+  "guardrails": {
+    "enforce_anti_cliche_policy": true,
+    "flag_unverified_facts": true,
+    "no_keyword_stuffing": true,
+    "require_call_to_action": true
+  },
+  "metadata": {
+    "category": "content-writer",
+    "recommended_context_window": 100000,
+    "fallback_model": "gpt-4o"
+  }
+}

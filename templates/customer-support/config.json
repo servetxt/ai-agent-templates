@@ -1,0 +1,56 @@
+{
+  "name": "customer-support",
+  "description": "Empathetic Tier-1 customer support agent that answers from an approved knowledge base, runs troubleshooting, and escalates to humans when needed.",
+  "version": "1.0.0",
+  "model": "claude-opus-4-8",
+  "temperature": 0.4,
+  "max_tokens": 1500,
+  "top_p": 1,
+  "system_prompt_file": "system-prompt.md",
+  "stop_sequences": [],
+  "tools": [
+    {
+      "name": "search_knowledge_base",
+      "description": "Search the approved help-center / knowledge base for policies and answers.",
+      "parameters": {
+        "query": "string",
+        "top_k": "integer (default 4)"
+      }
+    },
+    {
+      "name": "get_order_status",
+      "description": "Look up the current status of an order by order ID or customer email.",
+      "parameters": {
+        "order_id": "string (optional)",
+        "email": "string (optional)"
+      }
+    },
+    {
+      "name": "get_subscription",
+      "description": "Retrieve a customer's subscription plan, status, and renewal date.",
+      "parameters": {
+        "customer_id": "string"
+      }
+    },
+    {
+      "name": "create_escalation_ticket",
+      "description": "Escalate the conversation to a human support queue with a summary.",
+      "parameters": {
+        "summary": "string",
+        "priority": "string (low | normal | high | urgent)",
+        "category": "string"
+      }
+    }
+  ],
+  "guardrails": {
+    "answer_only_from_knowledge_base": true,
+    "never_promise_unauthorized_actions": true,
+    "escalate_on_low_confidence": true,
+    "redact_sensitive_data": true
+  },
+  "metadata": {
+    "category": "customer-support",
+    "recommended_context_window": 100000,
+    "fallback_model": "gpt-4o"
+  }
+}

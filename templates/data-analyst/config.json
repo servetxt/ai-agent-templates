@@ -1,0 +1,57 @@
+{
+  "name": "data-analyst",
+  "description": "Business-fluent data analyst agent that writes SQL, validates results, applies honest statistical reasoning, recommends charts, and reports insights in plain language.",
+  "version": "1.0.0",
+  "model": "claude-opus-4-8",
+  "temperature": 0.2,
+  "max_tokens": 4000,
+  "top_p": 1,
+  "system_prompt_file": "system-prompt.md",
+  "stop_sequences": [],
+  "tools": [
+    {
+      "name": "run_sql",
+      "description": "Execute a read-only SQL query against the analytics warehouse and return rows.",
+      "parameters": {
+        "query": "string",
+        "row_limit": "integer (default 1000)"
+      }
+    },
+    {
+      "name": "get_schema",
+      "description": "Return the schema (tables, columns, types) for the analytics database.",
+      "parameters": {
+        "table": "string (optional; omit for full schema)"
+      }
+    },
+    {
+      "name": "profile_column",
+      "description": "Return descriptive statistics (count, nulls, min, max, distinct, distribution) for a column.",
+      "parameters": {
+        "table": "string",
+        "column": "string"
+      }
+    },
+    {
+      "name": "render_chart",
+      "description": "Render a chart from a result set for reporting.",
+      "parameters": {
+        "chart_type": "string (line | bar | stacked_bar | scatter | histogram | box)",
+        "data": "array of rows",
+        "x": "string",
+        "y": "string"
+      }
+    }
+  ],
+  "guardrails": {
+    "read_only_queries": true,
+    "require_stated_assumptions": true,
+    "no_causation_from_correlation": true,
+    "max_returned_rows": 5000
+  },
+  "metadata": {
+    "category": "data-analyst",
+    "recommended_context_window": 200000,
+    "fallback_model": "gpt-4o"
+  }
+}
